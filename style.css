@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Nabla&family=Press+Start+2P&display=swap');
+
+:root {
+  --btn-bg: hsl(200deg 100% 50%); /* Bright blue */
+  --btn-shadow: hsl(200deg 100% 32%); /* Darker blue */
+  --btn-text: white;
+}
+
+body {
+    background-image: url('solar-system 1.jpg');
+    background-size: cover;
+}
+
+h1 {
+    text-align: center;
+    font-family: "Nabla", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+    "EDPT" 100,
+    "EHLT" 12;
+}
+
+h2 {
+    text-align: center;
+    color: white;
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+p {
+  text-align: center;
+  color: white;
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.output {
+    background-color: rgb(0 0 0 / 50%);
+}
+
+input {
+  padding: 10px 15px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  border: none;
+}
+
+select {
+  display: none;
+  background-color: white;
+  border: 1px solid black;
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.highlight {
+    color: gold;
+}
+
+.container {
+  display: flex; /* Makes the children flex items on the same line */
+  justify-content: center; /* Centers the items horizontally along the main axis */
+  align-items: center; /* Centers the items vertically along the cross axis (optional but helpful) */
+  gap: 20px;
+}
+
+.pushable {
+    display: block;
+    background: var(--btn-shadow); /* The "depth" color */
+    border-radius: 12px; /* **Rounded corners for the entire button** */
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    outline-offset: 4px;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+.front {
+  display: block;
+  padding: 12px 42px;
+  border-radius: 12px; /* **Rounded corners for the front layer** */
+  font-size: 1.25rem;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  /* This creates the initial 3D "raised" position */
+  transform: translateY(-6px);
+  /* Smooth transition for the press effect */
+  transition: transform 0.1s ease-in-out;
+}
+
+.pushable:hover .front {
+  transform: translateY(-8px); /* Lifts slightly on hover */
+}
+
+.pushable:active .front {
+  /* This makes the button "press" down when clicked */
+  transform: translateY(-2px);
+}
+
+.planet-row {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.planet {
+  width: 80px;
+  cursor: pointer;
+  transition: transform .25s;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.planet img {
+  width: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color .25s;
+}
+
+.planet:hover {
+  transform: scale(1.1);
+}
+.planet.selected img {
+  border-color: #4fc3ff;
+}
+
+.earth-gauge {
+  position: relative;
+  width: 400px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.gauge {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.earth-front {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 150px;
+  z-index: 2;
+}
+
+.earth-bg-img {
+  background-image: url('earth.png'); 
+  background-size: cover;
+  background-position: center top;
+  margin-left: -350px;
+  opacity: 0.8;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 150px 150px 0 0;
+}
+
+.planetNeedle {
+  position: absolute;
+  width: 4px;
+  height: 120px;
+  background: red;
+  left: calc(50% - 2px);
+  bottom: 0;
+  transform-origin: bottom center;
+  transform: rotate(-90deg); /* starting position */
+  transition: transform 0.6s ease-out;
+}
+
+.earthNeedle {
+  position: absolute;
+  margin-left: -350px;
+  width: 4px;
+  height: 120px;
+  background: red;
+  left: calc(50% - 2px);
+  bottom: 0;
+  transform-origin: bottom center;
+  transform: rotate(-90deg); /* starting position */
+  transition: transform 0.6s ease-out;
+}
+
+.center-circle1 {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border-radius: 50%;
+  left: calc(50% - 14px);
+  bottom: -10px;
+}
+
+.center-circle2 {
+  position: absolute;
+  margin-left: -350px;
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border-radius: 50%;
+  left: calc(50% - 14px);
+  bottom: -10px;
+}
+
+.planet-gauge {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 330px;
+  height: 165px;
+  overflow: hidden;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: center bottom;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.planet-bg-img {
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.8;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 150px 150px 0 0;
+}
+
+.planet-gauge.animate {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.95);
+}
+
+.planet-gauge.animate.active {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}

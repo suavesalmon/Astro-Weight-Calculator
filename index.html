@@ -4,10 +4,58 @@
 <head>
   <meta charset="utf-8">
   <title>Astro Weight Calculator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <!-- Write your markup here  -->
+  <h1>Astro Weight Calculator</h1>
+  <div class="container">
+    <div class="element"><input id="user-weight" type="text" placeholder="Weight (lbs)" /></div>
+    <div class="element"><select id="planets">
+      <option>Select a Planet</option>
+    </select>
+    </div>
+  </div>
+  <h2>Choose Your Planet</h2>
+  <div class="planet-row">
+    <div class="planet"><img src="sun.png" data-planet="Sun" onclick="selectPlanet(this)"><span>Sun</span></div>
+    <div class="planet"><img src="mercury.png" data-planet="Mercury" onclick="selectPlanet(this)"><span>Mercury</span></div>
+    <div class="planet"><img src="venus.png" data-planet="Venus" onclick="selectPlanet(this)"><span>Venus</span></div>
+    <div class="planet"><img src="earth.png" data-planet="Earth" onclick="selectPlanet(this)"><span>Earth</span></div>
+    <div class="planet"><img src="moon.png" data-planet="Moon" onclick="selectPlanet(this)"><span>Moon</span></div>
+    <div class="planet"><img src="mars.png" data-planet="Mars" onclick="selectPlanet(this)"><span>Mars</span></div>
+    <div class="planet"><img src="jupiter.png" data-planet="Jupiter" onclick="selectPlanet(this)"><span>Jupiter</span></div>
+    <div class="planet"><img src="saturn.png" data-planet="Saturn" onclick="selectPlanet(this)"><span>Saturn</span></div>
+    <div class="planet"><img src="uranus.png" data-planet="Uranus" onclick="selectPlanet(this)"><span>Uranus</span></div>
+    <div class="planet"><img src="neptune.png" data-planet="Neptune" onclick="selectPlanet(this)"><span>Neptune</span></div>
+    <div class="planet"><img src="pluto.png" data-planet="Pluto" onclick="selectPlanet(this)"><span>Pluto</span></div>
+  </div>
+  <button type="button" id="calculate-button" onclick="handleClickEvent()" class="pushable">
+    <span class="front">
+    Calculate
+    </span>
+  </button>
+  <p id="output"></p>
+  <!-- Planet Row -->
+  
+  <div class="earth-gauge">
+
+  <!-- Planet gauge (background-image added via JS) -->
+  <div class="gauge planet-gauge" id="planetGauge">
+    <div class="planet-bg-img" id="planetBgImg"></div>
+    <div id="planetNeedle" class="planetNeedle"></div>
+    <div class="center-circle1"></div>
+  </div>
+
+  <!-- Earth gauge (front) -->
+  <div class="gauge earth-front">
+    <div class="earth-bg-img"></div>
+    <div id="earthNeedle" class="earthNeedle"></div>
+    <div class="center-circle2"></div>
+  </div>
+
+  </div>
 
   <script src="main.js" charset="utf-8"></script>
 </body>
